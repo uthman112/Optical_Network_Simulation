@@ -4,6 +4,7 @@ import topology.visualizer as visualizer
 import traffic.traffic_generator as generate_spine_leaf_traffic
 import energy_model.energy_consumption_calc as energy_consumption_calculator_in_watts
 import pandas as pd
+import os
 
 
 '''
@@ -37,7 +38,7 @@ num_of_spines=0
 num_of_leaves=0
 for optical_interconnect_technologies in optical_interconnects:
     i=0
-    my_net, link_traffic, link_power, single_switch_asic_power, total_network_asic_power, total_power_consumption_in_network=generate_topology.generate_topology_and_return_power_consumption('spine_leaf',4,16,optical_interconnect_technologies,50)
+    my_net, link_traffic, link_power, single_switch_asic_power, total_network_asic_power, total_power_consumption_in_network=generate_topology.generate_topology_and_return_power_consumption('spine_leaf',8,32,optical_interconnect_technologies,50)
     print("\nAccumulated Link Traffic (Gbps):")
     for link, traffic in link_traffic.items():
         print(f"Link {link}: {traffic} Gbps")
@@ -77,8 +78,22 @@ result_csv_file=f"simulation_result/optical_interconnect_simulation_breakdown_fo
 df.to_csv(result_csv_file, index=False)
 print(f"\nCreated a breakdown of the results in simulation_result/optical_interconnect_simulation_breakdown_for_{num_of_spines}_spine_{num_of_leaves}_leaves.csv")
 
-
-
-
-
+'------------------Calculate the power saved for the different technologies at same bandwidth----------'
+df = pd.read_csv(result_csv_file)
+df_indexed=df.set_index("Technology")
+pow_pluggable_400=df_indexed.loc["pluggable_400G", "Total Network Power (W)"]
+pow_cpo_400=df_indexed.loc["cpo_400G", "Total Network Power (W)"]
+pow_pluggable_800=df_indexed.loc["pluggable_800G", "Total Network Power (W)"]
+pow_cpo_800=df_indexed.loc["cpo_800G", "Total Network Power (W)"]
+power_saved_400=((pow_pluggable_400-pow_cpo_400)/pow_pluggable_400)*100
+power_saved_800=((pow_pluggable_800-pow_cpo_400)/pow_pluggable_800)*100
+topology=f"{num_of_spines} spine, {num_of_leaves} leaf"
+power_saved_trend={
+    "Topology": topology,
+    "No of Nodes": num_of_spines+num_of_leaves,
+    "400G power savings (%)": power_saved_400,
+    "800G power savings (%)": power_saved_800,
+}
+output_csv_file = "simulation_result/power_saved_trend.csv"
+pd.DataFrame([power_saved_400]).to_csv(output_csv_file, mode='a', header=not os.path.exists(output_csv_file), index=False)
 
