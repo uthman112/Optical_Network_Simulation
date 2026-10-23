@@ -38,7 +38,7 @@ num_of_spines=0
 num_of_leaves=0
 for optical_interconnect_technologies in optical_interconnects:
     i=0
-    my_net, link_traffic, link_power, single_switch_asic_power, total_network_asic_power, total_power_consumption_in_network=generate_topology.generate_topology_and_return_power_consumption('spine_leaf',8,32,optical_interconnect_technologies,50)
+    my_net, link_traffic, link_power, single_switch_asic_power, total_network_asic_power, total_power_consumption_in_network=generate_topology.generate_topology_and_return_power_consumption('spine_leaf',8,32,optical_interconnect_technologies,50,'ecmp')
     print("\nAccumulated Link Traffic (Gbps):")
     for link, traffic in link_traffic.items():
         print(f"Link {link}: {traffic} Gbps")
@@ -74,7 +74,7 @@ for node, data in my_net.graph.nodes(data=True):
     elif switch.role=='leaf':
         num_of_leaves+=1
 df=pd.DataFrame(list(result_lists))#write to simulation_result/
-result_csv_file=f"simulation_result/spine_leaf_djikstra_simulation/optical_interconnect_simulation_breakdown_for_{num_of_spines}_spine_{num_of_leaves}_leaves.csv"
+result_csv_file=f"simulation_result/spine_leaf_ecmp_simulation/optical_interconnect_simulation_breakdown_for_{num_of_spines}_spine_{num_of_leaves}_leaves.csv"
 df.to_csv(result_csv_file, index=False)
 print(f"\nCreated a breakdown of the results in simulation_result/optical_interconnect_simulation_breakdown_for_{num_of_spines}_spine_{num_of_leaves}_leaves.csv")
 
@@ -94,6 +94,6 @@ power_saved_trend={
     "400G savings %": f"{power_saved_400:.2f}",
     "800G savings %": f"{power_saved_800:.2f}",
 }
-output_csv_file = "simulation_result/spine_leaf_djikstra_simulation/power_saved_trend.csv"
+output_csv_file = "simulation_result/spine_leaf_ecmp_simulation/power_saved_trend.csv"
 pd.DataFrame([power_saved_trend]).to_csv(output_csv_file, mode='a', header=not os.path.exists(output_csv_file), index=False)
 

@@ -33,7 +33,7 @@ def calculate_link_traffic_using_djikstra(network, source, dest, traffic_demand)
         
     return link_traffic
 
-def calculate_link_traffic_using_ecmp(network, source, dest, traffic_demand, route_fn):
+def calculate_link_traffic_using_ecmp(network, source, dest, traffic_demand):
     link_traffic = defaultdict(float)
     for src, dst, demand in zip(source, dest, traffic_demand):
         paths = calc_ecmp_paths(network, src, dst)

@@ -26,11 +26,10 @@ def calculate_per_link_energy(link_traffic, network, profiles):
 
 def calculate_ASIC_baseline_power(network, profiles):
     asic_power = profiles['asic_baseline']['power_per_tbps_watts']
+    port_bandwidth = profiles['asic_baseline']['per_port_bandwidth']
     total_network_asic_power = 0.0
     for node_id in network.graph.nodes():
         switch = network.get_switch(node_id)
-        switch_profile = switch.profile
-        port_bandwidth = profiles['asic_baseline']['per_port_bandwidth']
         switch_power = (switch.port_count * port_bandwidth * 1e-3) * asic_power
         total_network_asic_power += switch_power
     return switch_power, total_network_asic_power

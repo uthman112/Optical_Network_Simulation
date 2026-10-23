@@ -23,7 +23,7 @@ cpo_800G:
   energy_per_bit_pj: 6.75
   bandwidth_gbps: 800
   source: Broadcom Bailly, cross-checked Meta @ ECOC 2025 (5.4W) and ServeTheHome (5.5W)
-  derived: true (derived from ~5.4–5.5W across sources)
+  derived: true
   note: "averaged from two independent sources reporting the same device"
 
 

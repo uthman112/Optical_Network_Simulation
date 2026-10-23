@@ -52,11 +52,14 @@ def change_switch_profiles(network, profile_intended):
     return network
 
 
-def generate_topology_and_return_power_consumption(topology_type='spine_leaf', num_of_spines=2, num_of_leaves=4, switch_profiles="pluggable_400G", traffic_band=50):
+def generate_topology_and_return_power_consumption(topology_type='spine_leaf', num_of_spines=2, num_of_leaves=4, switch_profiles="pluggable_400G", traffic_band=50, routing='ecmp'):
     if topology_type=='spine_leaf':
         my_net=generate_spine_leaf_topology(num_of_spines, num_of_leaves,spine_profile=switch_profiles, leaf_profile=switch_profiles, traffic_demand_gbps=traffic_band)
         sources, dests, demands = generate_traffic_between_leaves.load_traffic_data()
-        link_traffic = generate_traffic_between_leaves.calculate_link_traffic_using_djikstra(network=my_net, source=sources, dest=dests, traffic_demand=demands)   
+        if routing == "djikstra":
+            link_traffic = generate_traffic_between_leaves.calculate_link_traffic_using_djikstra(network=my_net, source=sources, dest=dests, traffic_demand=demands)   
+        elif routing == "ecmp":
+            link_traffic = generate_traffic_between_leaves.calculate_link_traffic_using_ecmp(network=my_net, source=sources, dest=dests, traffic_demand=demands)
         profiles=energy_consumption_calculator_in_watts.load_device_profiles()
         link_power=energy_consumption_calculator_in_watts.calculate_per_link_energy(link_traffic, my_net, profiles)
         single_switch_asic_power, total_network_asic_power=energy_consumption_calculator_in_watts.calculate_ASIC_baseline_power(my_net, profiles)
