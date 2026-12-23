@@ -97,7 +97,7 @@ Running the Simulation
 
 Clone the repository:
 
-                              git clone https://github.com/uthman112/Optical_Network_Simulation.git
+                        git clone https://github.com/uthman112/Optical_Network_Simulation.git
                                     cd Optical_Network_Simulation
 
 Install the dependencies:
