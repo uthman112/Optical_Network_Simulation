@@ -1,0 +1,5 @@
+Topology,Nodes,400G savings %,800G savings %
+"2 spine, 4 leaf",6,2.47,1.25
+"2 spine, 8 leaf",10,6.56,3.38
+"4 spine, 16 leaf",20,12.85,6.84
+"8 spine, 32 leaf",40,22.67,12.68

@@ -1,0 +1,5 @@
+Technology,Avg. Per-Link Power (W),Total Link Power (W),Node Baseline Power (W),Total Network Power (W)
+pluggable_400G,4.5,36.0,1128.96,1164.96
+cpo_400G,0.9,7.2,1128.96,1136.16
+pluggable_800G,2.8125,22.5,1128.96,1151.46
+cpo_800G,1.0125,8.1,1128.96,1137.06
