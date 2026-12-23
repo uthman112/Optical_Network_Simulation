@@ -64,7 +64,7 @@ Technologies Used
 Python, NetworkX, NumPy, Pandas, Matplotlib, PyYAML and odfpy.
 
 Project Structure
-
+```text
 Optical_Network_Simulation/
 │
 ├── datasets/
@@ -92,7 +92,7 @@ Optical_Network_Simulation/
 ├── main.py
 ├── associate_bandwidth_to_links.py
 └── README.md
-
+```
 Running the Simulation
 
 Clone the repository:
